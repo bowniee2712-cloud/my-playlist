@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Góc Nhạc Nhỏ Của Tôi</title>
+  <style>
+    :root {
+      --bg: #f0f6fc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --sub: #64748b;
+      --accent: #3b82f6;
+      --border: #dbeafe;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+    .container { max-width: 680px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 { font-size: 1.8rem; color: var(--accent); margin-bottom: 8px; }
+    header p { color: var(--sub); font-size: 0.95rem; }
+
+    /* Khu vực lời tâm sự */
+    .note-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.06);
+    }
+    .note-box h2 { font-size: 1.1rem; margin-bottom: 8px; color: var(--accent); }
+    .note-box p { font-size: 0.95rem; white-space: pre-line; }
+
+    /* Danh sách bài hát */
+    .song-list { display: flex; flex-direction: column; gap: 14px; }
+    .song-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.15s ease;
+    }
+    .song-card:hover { transform: translateY(-2px); }
+    .song-info h3 { font-size: 1.05rem; margin-bottom: 2px; }
+    .song-info .artist { font-size: 0.85rem; color: var(--sub); margin-bottom: 6px; }
+    .song-info .caption { font-size: 0.9rem; font-style: italic; color: #334155; }
+    .listen-btn {
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    footer { text-align: center; margin-top: 32px; font-size: 0.8rem; color: var(--sub); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <!-- SỬA TIÊU ĐỀ TRANG WEB Ở ĐÂY -->
+      <h1>My Little Playlist</h1>
+      <p>Những giai điệu lưu giữ kỷ niệm và tâm trạng mỗi ngày</p>
+    </header>
+
+    <!-- KHU VỰC LỜI TÂM SỰ -->
+    <section class="note-box">
+      <h2>Lời nhắn gửi</h2>
+      <p>Đây là góc nhỏ mình lưu lại những bài hát nghe nhiều nhất dạo gần đây. Mỗi bài hát đều gắn với một buổi chiều lặng gió hay một dòng suy nghĩ vu vơ...</p>
+    </section>
+
+    <!-- DANH SÁCH BÀI HÁT -->
+    <section class="song-list" id="songList"></section>
+
+    <footer>Made with ♥ by me</footer>
+  </div>
+
+  <script>
+    // BẠN CHỈ CẦN CHỈNH SỬA DANH SÁCH BÀI HÁT Ở ĐÂY
+    const songs = [
+      {
+        title: "Tên bài hát số 1",
+        artist: "Tên ca sĩ",
+        caption: "“Một câu lyric hoặc vài dòng tâm sự ngắn về bài này...”",
+        link: "https://open.spotify.com"
+      },
+      {
+        title: "Tên bài hát số 2",
+        artist: "Tên ca sĩ",
+        caption: "“Bài này hợp để nghe vào những tối mưa nhẹ.”",
+        link: "https://youtube.com"
+      }
+    ];
+
+    const listEl = document.getElementById("songList");
+    songs.forEach(song => {
+      listEl.innerHTML += `
+        <div class="song-card">
+          <div class="song-info">
+            <h3>${song.title}</h3>
+            <div class="artist">${song.artist}</div>
+            <div class="caption">${song.caption}</div>
+          </div>
+          <a class="listen-btn" href="${song.link}" target="_blank">Nghe nhạc</a>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
